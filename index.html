@@ -117,22 +117,37 @@ img { display: block; max-width: 100%; }
 .glow-blue { top: -18%; left: 50%; width: 640px; height: 640px; transform: translateX(-50%); background: rgba(59,130,246,.25); filter: blur(150px); }
 .glow-violet { top: 28%; right: -12%; width: 460px; height: 460px; background: rgba(124,58,237,.25); animation-delay: 1s; }
 .glow-blue-soft { bottom: -15%; left: 5%; width: 380px; height: 380px; background: rgba(59,130,246,.15); animation-delay: .5s; }
+.glow-amber { bottom: -10%; right: 8%; width: 340px; height: 340px; background: rgba(240,184,77,.14); filter: blur(140px); animation-delay: 1.6s; }
 @keyframes pulseGlow { 0%, 100% { opacity: .5; transform: scale(1) translateX(-50%); } 50% { opacity: .85; transform: scale(1.08) translateX(-50%); } }
 .glow-violet, .glow-blue-soft { }
 .glow-violet { animation-name: pulseGlow2; }
 @keyframes pulseGlow2 { 0%, 100% { opacity: .5; transform: scale(1); } 50% { opacity: .8; transform: scale(1.1); } }
-.glow-blue-soft { animation-name: pulseGlow3; }
+.glow-blue-soft, .glow-amber { animation-name: pulseGlow3; }
 @keyframes pulseGlow3 { 0%, 100% { opacity: .3; } 50% { opacity: .6; } }
 
+/* Faint concentric halo rings behind the centered headline, echoing the
+   circular motifs from the reference design without competing with the text. */
+.hero-ring { position: absolute; top: 50%; left: 50%; border: 1px solid rgba(255,255,255,.05); border-radius: 50%; pointer-events: none; transform: translate(-50%, -50%); }
+.hero-ring.ring-a { width: 780px; height: 780px; }
+.hero-ring.ring-b { width: 1080px; height: 1080px; border-color: rgba(255,255,255,.035); animation: ringSpin 90s linear infinite; }
+@keyframes ringSpin { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+
 .floating-icons { position: absolute; inset: 0; }
-.f-icon { position: absolute; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 16px; color: rgba(255,255,255,.8); animation: floatIcon 6s ease-in-out infinite; }
-.f-icon::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(to bottom right, rgba(59,130,246,.2), rgba(124,58,237,.2)); }
+.f-icon {
+  position: absolute; display: flex; align-items: center; justify-content: center;
+  width: 48px; height: 48px; border-radius: 16px; color: rgba(255,255,255,.9);
+  background: rgba(255,255,255,.03); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,.12);
+  box-shadow: 0 8px 24px -8px rgba(0,0,0,.5);
+  animation: floatIcon 6s ease-in-out infinite;
+}
+.f-icon::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(to bottom right, rgba(59,130,246,.22), rgba(124,58,237,.22)); }
 .f-icon svg { position: relative; }
 @keyframes floatIcon { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-14px) rotate(4deg); } }
 .f-icon.hide-mobile { display: none; }
 @media (min-width: 640px) { .f-icon.hide-mobile { display: flex; } }
 
-.hero-content { position: relative; max-width: 1152px; margin: 0 auto; padding: 0 20px; }
+.hero-content { position: relative; max-width: 1152px; margin: 0 auto; padding: 0 20px; display: flex; flex-direction: column; align-items: center; text-align: center; }
 @media (min-width: 640px) { .hero-content { padding: 0 32px; } }
 @media (min-width: 768px) { .hero-content { padding: 0 40px; } }
 .eyebrow-pill { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 6px 16px; font-size: 12px; color: var(--text-soft); margin-bottom: 24px; }
@@ -144,14 +159,33 @@ img { display: block; max-width: 100%; }
 .gradient-text { background: linear-gradient(to right, var(--blue), #8b6df0, var(--violet)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .hero-sub { margin-top: 24px; max-width: 560px; font-size: 16px; color: var(--text-soft); }
 @media (min-width: 640px) { .hero-sub { font-size: 18px; } }
-.hero-ctas { margin-top: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.hero-ctas { margin-top: 36px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; }
 .hero-stats { position: relative; max-width: 1152px; margin: 0 auto; margin-bottom: 40px; padding: 0 20px; }
 @media (min-width: 640px) { .hero-stats { padding: 0 32px; } }
 @media (min-width: 768px) { .hero-stats { padding: 0 40px; } }
-.hero-stats > div, .hero-stats { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; border-top: 1px solid rgba(255,255,255,.1); padding-top: 24px; font-size: 13px; color: var(--text-soft); }
+.hero-stats > div, .hero-stats { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 32px; border-top: 1px solid rgba(255,255,255,.1); padding-top: 24px; font-size: 13px; color: var(--text-soft); }
 .hero-stats strong { font-family: 'IBM Plex Mono', monospace; color: #fff; }
 .dot { display: none; }
 @media (min-width: 640px) { .dot { display: inline; } }
+
+/* Hero premium accents: grain texture, cursor spotlight, drifting accent dots */
+.hero-grain {
+  position: absolute; inset: 0; opacity: .05; mix-blend-mode: overlay; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.hero-spotlight {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .6s ease;
+  background: radial-gradient(520px circle at var(--sx, 50%) var(--sy, 30%), rgba(139,109,240,.14), transparent 70%);
+}
+@media (min-width: 1024px) { .hero-spotlight.is-active { opacity: 1; } }
+
+.hero-dot { position: absolute; border-radius: 50%; pointer-events: none; animation: dotPulse ease-in-out infinite; }
+.hero-dot.dot-blue { background: var(--blue); box-shadow: 0 0 16px 2px rgba(59,130,246,.65); }
+.hero-dot.dot-violet { background: var(--violet); box-shadow: 0 0 16px 2px rgba(124,58,237,.6); }
+.hero-dot.dot-red { background: var(--red); box-shadow: 0 0 14px 2px rgba(200,30,43,.55); }
+.hero-dot.dot-amber { background: #f0b84d; box-shadow: 0 0 16px 2px rgba(240,184,77,.5); }
+@keyframes dotPulse { 0%, 100% { transform: scale(1); opacity: .7; } 50% { transform: scale(1.4); opacity: 1; } }
+@media (max-width: 767px) { .hero-dot.hide-mobile { display: none; } }
 
 /* ---------- Impact ledger ---------- */
 .impact-ledger { border-top: 1px solid rgba(255,255,255,.1); border-bottom: 1px solid rgba(255,255,255,.1); background: var(--surface); padding: 64px 0; }
@@ -180,7 +214,18 @@ img { display: block; max-width: 100%; }
 .programs { padding: 96px 0; }
 .program-list { display: flex; flex-direction: column; gap: 40px; }
 @media (min-width: 768px) { .program-list { gap: 56px; } }
-.program-card { border-radius: 28px; border: 2px solid rgba(255,255,255,.15); background: var(--surface); padding: 16px; box-shadow: 0 25px 50px -12px rgba(0,0,0,.4); }
+
+/* Sticky card stack: each card pins near the top, offset by its index, and is
+   scaled down slightly by JS as the next card scrolls up to cover it — matching
+   the useScroll/scale behaviour in ProgramShowcase.tsx. */
+.card-sticky {
+  position: sticky;
+  top: calc(5rem + (var(--i) * 1.5rem));
+  z-index: var(--zi);
+}
+@media (min-width: 768px) { .card-sticky { top: calc(7rem + (var(--i) * 1.5rem)); } }
+
+.program-card { border-radius: 28px; border: 2px solid rgba(255,255,255,.15); background: var(--surface); padding: 16px; box-shadow: 0 25px 50px -12px rgba(0,0,0,.4); transform-origin: top center; will-change: transform; }
 @media (min-width: 640px) { .program-card { border-radius: 36px; padding: 24px; } }
 @media (min-width: 768px) { .program-card { padding: 32px; } }
 .program-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px; }
@@ -330,7 +375,8 @@ footer { border-top: 1px solid rgba(255,255,255,.1); padding: 56px 0; }
 
 @media (prefers-reduced-motion: reduce) {
   .reveal { transition: none; opacity: 1; transform: none; filter: none; }
-  .glow, .f-icon, .drift-a, .drift-b, .marquee-track { animation: none !important; }
+  .glow, .f-icon, .hero-dot, .drift-a, .drift-b, .marquee-track { animation: none !important; }
+  .program-card { transform: none !important; }
 }
 
 </style>
@@ -382,6 +428,20 @@ footer { border-top: 1px solid rgba(255,255,255,.1); padding: 56px 0; }
       <div class="glow glow-blue" id="glow1"></div>
       <div class="glow glow-violet" id="glow2"></div>
       <div class="glow glow-blue-soft" id="glow3"></div>
+      <div class="glow glow-amber"></div>
+      <div class="hero-ring ring-a"></div>
+      <div class="hero-ring ring-b"></div>
+      <div class="hero-spotlight" id="heroSpotlight"></div>
+      <div class="hero-grain"></div>
+
+      <!-- Decorative accent dots, echoing the brand palette. Kept out of the text column. -->
+      <div class="hero-dot dot-blue" style="width:9px; height:9px; top:17%; right:9%; animation-duration:4.2s;"></div>
+      <div class="hero-dot dot-violet hide-mobile" style="width:7px; height:7px; top:20%; left:38%; animation-duration:5s; animation-delay:.6s;"></div>
+      <div class="hero-dot dot-red hide-mobile" style="width:6px; height:6px; bottom:20%; left:9%; animation-duration:4.6s; animation-delay:1s;"></div>
+      <div class="hero-dot dot-amber" style="width:8px; height:8px; bottom:26%; right:15%; animation-duration:5.4s; animation-delay:.3s;"></div>
+      <div class="hero-dot dot-blue hide-mobile" style="width:6px; height:6px; top:48%; right:3%; animation-duration:4.8s; animation-delay:1.3s;"></div>
+      <div class="hero-dot dot-violet hide-mobile" style="width:5px; height:5px; top:22%; left:3%; animation-duration:4.4s; animation-delay:.8s;"></div>
+
       <div class="floating-icons" id="floatingIcons"><!-- injected by JS --></div>
     </div>
 
@@ -447,89 +507,97 @@ footer { border-top: 1px solid rgba(255,255,255,.1); padding: 56px 0; }
 
       <div class="program-list">
 
-        <article class="program-card reveal">
-          <div class="program-top">
-            <div class="program-title-row">
-              <span class="program-code">01</span>
-              <div>
-                <span class="eyebrow small">Hackathon</span>
-                <h3>PyAIHack</h3>
+        <div class="card-sticky reveal" style="--i:0; --zi:1;">
+          <article class="program-card">
+            <div class="program-top">
+              <div class="program-title-row">
+                <span class="program-code">01</span>
+                <div>
+                  <span class="eyebrow small">Hackathon</span>
+                  <h3>PyAIHack</h3>
+                </div>
               </div>
+              <a href="#contact" class="btn btn-ghost">Learn more</a>
             </div>
-            <a href="#contact" class="btn btn-ghost">Learn more</a>
-          </div>
-          <p class="program-desc">A national hackathon track for secondary-school students building real projects in Python and applied AI.</p>
-          <div class="program-images">
-            <div class="col-stack">
-              <img loading="lazy" src="https://picsum.photos/seed/scci-pyaihack-1/900/700" alt="" />
-              <img loading="lazy" src="https://picsum.photos/seed/scci-pyaihack-2/900/700" alt="" />
+            <p class="program-desc">A national hackathon track for secondary-school students building real projects in Python and applied AI.</p>
+            <div class="program-images">
+              <div class="col-stack">
+                <img loading="lazy" src="https://picsum.photos/seed/scci-pyaihack-1/900/700" alt="" />
+                <img loading="lazy" src="https://picsum.photos/seed/scci-pyaihack-2/900/700" alt="" />
+              </div>
+              <img loading="lazy" class="col-tall" src="https://picsum.photos/seed/scci-pyaihack-3/700/1000" alt="" />
             </div>
-            <img loading="lazy" class="col-tall" src="https://picsum.photos/seed/scci-pyaihack-3/700/1000" alt="" />
-          </div>
-        </article>
+          </article>
+        </div>
 
-        <article class="program-card reveal">
-          <div class="program-top">
-            <div class="program-title-row">
-              <span class="program-code">02</span>
-              <div>
-                <span class="eyebrow small">IoT · Robotics</span>
-                <h3>RoboSensei</h3>
+        <div class="card-sticky reveal" style="--i:1; --zi:2;">
+          <article class="program-card">
+            <div class="program-top">
+              <div class="program-title-row">
+                <span class="program-code">02</span>
+                <div>
+                  <span class="eyebrow small">IoT · Robotics</span>
+                  <h3>RoboSensei</h3>
+                </div>
               </div>
+              <a href="#contact" class="btn btn-ghost">Learn more</a>
             </div>
-            <a href="#contact" class="btn btn-ghost">Learn more</a>
-          </div>
-          <p class="program-desc">IoT, AI, coding and robotics — a hands-on track for students wiring sensors to logic for the first time.</p>
-          <div class="program-images">
-            <div class="col-stack">
-              <img loading="lazy" src="https://picsum.photos/seed/scci-robosensei-1/900/700" alt="" />
-              <img loading="lazy" src="https://picsum.photos/seed/scci-robosensei-2/900/700" alt="" />
+            <p class="program-desc">IoT, AI, coding and robotics — a hands-on track for students wiring sensors to logic for the first time.</p>
+            <div class="program-images">
+              <div class="col-stack">
+                <img loading="lazy" src="https://picsum.photos/seed/scci-robosensei-1/900/700" alt="" />
+                <img loading="lazy" src="https://picsum.photos/seed/scci-robosensei-2/900/700" alt="" />
+              </div>
+              <img loading="lazy" class="col-tall" src="https://picsum.photos/seed/scci-robosensei-3/700/1000" alt="" />
             </div>
-            <img loading="lazy" class="col-tall" src="https://picsum.photos/seed/scci-robosensei-3/700/1000" alt="" />
-          </div>
-        </article>
+          </article>
+        </div>
 
-        <article class="program-card reveal">
-          <div class="program-top">
-            <div class="program-title-row">
-              <span class="program-code">03</span>
-              <div>
-                <span class="eyebrow small">Competition</span>
-                <h3>Robotics League</h3>
+        <div class="card-sticky reveal" style="--i:2; --zi:3;">
+          <article class="program-card">
+            <div class="program-top">
+              <div class="program-title-row">
+                <span class="program-code">03</span>
+                <div>
+                  <span class="eyebrow small">Competition</span>
+                  <h3>Robotics League</h3>
+                </div>
               </div>
+              <a href="#contact" class="btn btn-ghost">Learn more</a>
             </div>
-            <a href="#contact" class="btn btn-ghost">Learn more</a>
-          </div>
-          <p class="program-desc">A competitive league where school teams design, build, and pit robots against each other for regional titles.</p>
-          <div class="program-images">
-            <div class="col-stack">
-              <img loading="lazy" src="https://picsum.photos/seed/scci-league-1/900/700" alt="" />
-              <img loading="lazy" src="https://picsum.photos/seed/scci-league-2/900/700" alt="" />
+            <p class="program-desc">A competitive league where school teams design, build, and pit robots against each other for regional titles.</p>
+            <div class="program-images">
+              <div class="col-stack">
+                <img loading="lazy" src="https://picsum.photos/seed/scci-league-1/900/700" alt="" />
+                <img loading="lazy" src="https://picsum.photos/seed/scci-league-2/900/700" alt="" />
+              </div>
+              <img loading="lazy" class="col-tall" src="https://picsum.photos/seed/scci-league-3/700/1000" alt="" />
             </div>
-            <img loading="lazy" class="col-tall" src="https://picsum.photos/seed/scci-league-3/700/1000" alt="" />
-          </div>
-        </article>
+          </article>
+        </div>
 
-        <article class="program-card reveal">
-          <div class="program-top">
-            <div class="program-title-row">
-              <span class="program-code">04</span>
-              <div>
-                <span class="eyebrow small">Maker Space</span>
-                <h3>Innovation Center</h3>
+        <div class="card-sticky reveal" style="--i:3; --zi:4;">
+          <article class="program-card">
+            <div class="program-top">
+              <div class="program-title-row">
+                <span class="program-code">04</span>
+                <div>
+                  <span class="eyebrow small">Maker Space</span>
+                  <h3>Innovation Center</h3>
+                </div>
               </div>
+              <a href="#contact" class="btn btn-ghost">Learn more</a>
             </div>
-            <a href="#contact" class="btn btn-ghost">Learn more</a>
-          </div>
-          <p class="program-desc">Physical maker-space partnerships inside partner schools, equipped for sustained project-based learning.</p>
-          <div class="program-images">
-            <div class="col-stack">
-              <img loading="lazy" src="https://picsum.photos/seed/scci-center-1/900/700" alt="" />
-              <img loading="lazy" src="https://picsum.photos/seed/scci-center-2/900/700" alt="" />
+            <p class="program-desc">Physical maker-space partnerships inside partner schools, equipped for sustained project-based learning.</p>
+            <div class="program-images">
+              <div class="col-stack">
+                <img loading="lazy" src="https://picsum.photos/seed/scci-center-1/900/700" alt="" />
+                <img loading="lazy" src="https://picsum.photos/seed/scci-center-2/900/700" alt="" />
+              </div>
+              <img loading="lazy" class="col-tall" src="https://picsum.photos/seed/scci-center-3/700/1000" alt="" />
             </div>
-            <img loading="lazy" class="col-tall" src="https://picsum.photos/seed/scci-center-3/700/1000" alt="" />
-          </div>
-        </article>
+          </article>
+        </div>
 
       </div>
     </div>
@@ -878,6 +946,51 @@ floatingIconDefs.forEach((def, i) => {
   el.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${floatingIconPaths[i]}</svg>`;
   floatingIconsContainer.appendChild(el);
 });
+
+// ---------- Flagship program cards: sticky stack scale-on-scroll ----------
+// Mirrors ProgramShowcase.tsx: each card's inner surface scales down slightly
+// as it becomes covered by the next sticky card scrolling over it.
+const cardStickyEls = Array.from(document.querySelectorAll('.card-sticky'));
+const totalCards = cardStickyEls.length;
+const cardEntries = cardStickyEls.map((wrap, index) => ({
+  wrap,
+  card: wrap.querySelector('.program-card'),
+  targetScale: 1 - (totalCards - 1 - index) * 0.04,
+}));
+
+function updateCardStack() {
+  const vh = window.innerHeight;
+  cardEntries.forEach(({ wrap, card, targetScale }) => {
+    const rect = wrap.getBoundingClientRect();
+    // progress 0 -> card top at viewport bottom; progress 1 -> card top at viewport top
+    const progress = Math.min(Math.max((vh - rect.top) / vh, 0), 1);
+    const scale = 1 + progress * (targetScale - 1);
+    card.style.transform = `scale(${scale})`;
+  });
+}
+let cardStackTicking = false;
+window.addEventListener('scroll', () => {
+  if (cardStackTicking) return;
+  cardStackTicking = true;
+  requestAnimationFrame(() => { updateCardStack(); cardStackTicking = false; });
+}, { passive: true });
+window.addEventListener('resize', updateCardStack);
+updateCardStack();
+
+// ---------- Hero cursor spotlight (desktop only) ----------
+const heroSpotlight = document.getElementById('heroSpotlight');
+if (window.matchMedia('(min-width: 1024px) and (pointer: fine)').matches) {
+  const heroEl = document.getElementById('top');
+  heroEl.addEventListener('mousemove', (e) => {
+    const rect = heroEl.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    heroSpotlight.style.setProperty('--sx', x + '%');
+    heroSpotlight.style.setProperty('--sy', y + '%');
+    heroSpotlight.classList.add('is-active');
+  });
+  heroEl.addEventListener('mouseleave', () => heroSpotlight.classList.remove('is-active'));
+}
 
 // ---------- Hero glow parallax on scroll ----------
 const glow1 = document.getElementById('glow1');
